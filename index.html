@@ -1,246 +1,439 @@
+<!--
+Jemimah Muthoni Wafula  - Single-file HTML + CSS template
+How to use:
+1. Save this file as `index.html` and open in your browser or open in VS Code Live Server.
+2. Replace `assets/logo.jpg` and background images with your own files.
+3. Customize colors, text, and member profiles as needed.
+
+This file contains responsive HTML and embedded CSS. No external JS libraries required.
+-->
+
 <!doctype html>
 <html lang="en">
+
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Wafula Muthoni & Co. Advocates</title>
-  <meta name="description" content="Justice. Integrity. Excellence. Professional law firm providing corporate, litigation and advisory services." />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Jemimah Muthoni Wafula - Kenyan Advocate</title>
+    <meta name="description" content="Justice. Integrity. Excellence. Professional law firm providing corporate, litigation and advisory services." />
 
-  <!-- Google font (optional) -->
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <!-- Google font (optional) -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
 
-  <style>
-    :root{
-      --accent:#b8860b; /* gold */
-      --dark:#0b0b0b;
-      --muted:#6b6b6b;
-      --bg:#0f1113;
-      --card:#0f1720;
-      --glass: rgba(255,255,255,0.03);
-      --max-width:1100px;
-      --radius:12px;
-      --transition:250ms ease;
-      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
-      color:#e9eef2;
-      background: linear-gradient(180deg,#060606 0%, #0f1113 100%);
-    }
-
-    *{box-sizing:border-box}
-    body{margin:0;line-height:1.5;-webkit-font-smoothing:antialiased}
-
-    /* Container */
-    .container{max-width:var(--max-width);margin:0 auto;padding:28px}
-
-    /* NAV */
-    header{position:sticky;top:0;z-index:40;background:linear-gradient(180deg, rgba(8,8,8,0.7), rgba(8,8,8,0.35));backdrop-filter: blur(6px);}
-    .nav{display:flex;align-items:center;justify-content:space-between;padding:14px 18px}
-    .brand{display:flex;align-items:center;gap:14px}
-    .brand img{width:58px;height:58px;object-fit:contain;border-radius:8px;border:2px solid rgba(255,255,255,0.05)}
-    .brand h1{font-family:'Playfair Display', serif;margin:0;font-size:20px;letter-spacing:0.6px;color:var(--accent)}
-    .brand p{margin:0;font-size:12px;color:var(--muted)}
-
-    nav ul{display:flex;gap:18px;list-style:none;margin:0;padding:0;align-items:center}
-    nav a{color:inherit;text-decoration:none;font-weight:600;padding:8px 12px;border-radius:8px;transition:var(--transition)}
-    nav a:hover{background:var(--glass);transform:translateY(-2px)}
-
-    .cta{background:var(--accent);color:#111;padding:10px 14px;border-radius:10px;font-weight:700}
-
-    /* HERO */
-    .hero{display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center;padding:56px 18px}
-    .hero .intro{padding:28px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:var(--radius)}
-    .kicker{color:var(--accent);font-weight:700;font-size:13px}
-    .hero h2{font-family:'Playfair Display', serif;margin:10px 0;font-size:38px;color:#fff}
-    .hero p{color:var(--muted);margin:0 0 18px}
-    .hero .buttons{display:flex;gap:12px}
-
-    /* side card */
-    .contact-card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:20px;border-radius:12px}
-    .contact-card h3{margin:0 0 8px}
-    .contact-card p{margin:0 0 8px;color:var(--muted)}
-    .meta{display:flex;gap:10px;align-items:center}
-
-    /* sections */
-    section{padding:48px 18px}
-    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-    .card{background:var(--card);padding:18px;border-radius:12px;border:1px solid rgba(255,255,255,0.03)}
-    .card h4{margin:0 0 8px}
-    .muted{color:var(--muted);font-size:14px}
-
-    /* members list */
-    .members{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-    .member{display:flex;gap:12px;align-items:center;padding:12px;background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.01));border-radius:10px}
-    .member img{width:64px;height:64px;border-radius:50%;object-fit:cover}
-
-    /* Contact form */
-    .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-    label{display:block;font-size:13px;margin-bottom:6px;color:var(--muted)}
-    input, textarea{width:100%;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit}
-    .btn-primary{background:var(--accent);color:#081018;padding:10px 14px;border-radius:10px;border:none;font-weight:700}
-
-    /* Footer */
-    footer{padding:28px 18px;border-top:1px solid rgba(255,255,255,0.03);margin-top:28px}
-    .footer-grid{display:flex;justify-content:space-between;align-items:center}
-
-    /* responsive */
-    @media (max-width:980px){
-      .hero{grid-template-columns:1fr;}
-      .grid, .members{grid-template-columns:repeat(2,1fr)}
-      nav ul{display:none}
-    }
-    @media (max-width:600px){
-      .members{grid-template-columns:1fr}
-      .contact-grid{grid-template-columns:1fr}
-      .brand h1{font-size:16px}
-    }
-
-  </style>
+    <style>
+         :root {
+            --accent: #b8860b;
+            /* gold */
+            --dark: #0b0b0b;
+            --muted: #6b6b6b;
+            --bg: #0f1113;
+            --card: #0f1720;
+            --glass: rgba(255, 255, 255, 0.03);
+            --max-width: 1100px;
+            --radius: 12px;
+            --transition: 250ms ease;
+            font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+            color: #e9eef2;
+            background: linear-gradient(180deg, #060606 0%, #0f1113 100%);
+        }
+        
+        * {
+            box-sizing: border-box
+        }
+        
+        body {
+            margin: 0;
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased
+        }
+        /* Container */
+        
+        .container {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 28px
+        }
+        /* NAV */
+        
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            background: linear-gradient(180deg, rgba(8, 8, 8, 0.7), rgba(8, 8, 8, 0.35));
+            backdrop-filter: blur(6px);
+        }
+        
+        .nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 18px
+        }
+        
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 14px
+        }
+        
+        .brand img {
+            width: 58px;
+            height: 58px;
+            object-fit: contain;
+            border-radius: 8px;
+            border: 2px solid rgba(255, 255, 255, 0.05)
+        }
+        
+        .brand h1 {
+            font-family: 'Playfair Display', serif;
+            margin: 0;
+            font-size: 20px;
+            letter-spacing: 0.6px;
+            color: var(--accent)
+        }
+        
+        .brand p {
+            margin: 0;
+            font-size: 12px;
+            color: var(--muted)
+        }
+        
+        nav ul {
+            display: flex;
+            gap: 18px;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            align-items: center
+        }
+        
+        nav a {
+            color: inherit;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 8px 12px;
+            border-radius: 8px;
+            transition: var(--transition)
+        }
+        
+        nav a:hover {
+            background: var(--glass);
+            transform: translateY(-2px)
+        }
+        
+        .cta {
+            background: var(--accent);
+            color: #111;
+            padding: 10px 14px;
+            border-radius: 10px;
+            font-weight: 700
+        }
+        /* HERO */
+        
+        .hero {
+            display: grid;
+            grid-template-columns: 1fr 420px;
+            gap: 28px;
+            align-items: center;
+            padding: 56px 18px
+        }
+        
+        .hero .intro {
+            padding: 28px;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.01));
+            border-radius: var(--radius)
+        }
+        
+        .kicker {
+            color: var(--accent);
+            font-weight: 700;
+            font-size: 13px
+        }
+        
+        .hero h2 {
+            font-family: 'Playfair Display', serif;
+            margin: 10px 0;
+            font-size: 38px;
+            color: #fff
+        }
+        
+        .hero p {
+            color: var(--muted);
+            margin: 0 0 18px
+        }
+        
+        .hero .buttons {
+            display: flex;
+            gap: 12px
+        }
+        /* side card */
+        
+        .contact-card {
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.01));
+            padding: 20px;
+            border-radius: 12px
+        }
+        
+        .contact-card h3 {
+            margin: 0 0 8px
+        }
+        
+        .contact-card p {
+            margin: 0 0 8px;
+            color: var(--muted)
+        }
+        
+        .meta {
+            display: flex;
+            gap: 10px;
+            align-items: center
+        }
+        /* sections */
+        
+        section {
+            padding: 48px 18px
+        }
+        
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px
+        }
+        
+        .card {
+            background: var(--card);
+            padding: 18px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.03)
+        }
+        
+        .card h4 {
+            margin: 0 0 8px
+        }
+        
+        .muted {
+            color: var(--muted);
+            font-size: 14px
+        }
+        /* members list */
+        
+        .members {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px
+        }
+        
+        .member {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            padding: 12px;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.01), rgba(255, 255, 255, 0.01));
+            border-radius: 10px
+        }
+        
+        .member img {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            object-fit: cover
+        }
+        /* Contact form */
+        
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px
+        }
+        
+        label {
+            display: block;
+            font-size: 13px;
+            margin-bottom: 6px;
+            color: var(--muted)
+        }
+        
+        input,
+        textarea {
+            width: 100%;
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            background: transparent;
+            color: inherit
+        }
+        
+        .btn-primary {
+            background: var(--accent);
+            color: #081018;
+            padding: 10px 14px;
+            border-radius: 10px;
+            border: none;
+            font-weight: 700
+        }
+        /* Footer */
+        
+        footer {
+            padding: 28px 18px;
+            border-top: 1px solid rgba(255, 255, 255, 0.03);
+            margin-top: 28px
+        }
+        
+        .footer-grid {
+            display: flex;
+            justify-content: space-between;
+            align-items: center
+        }
+        /* responsive */
+        
+        @media (max-width:980px) {
+            .hero {
+                grid-template-columns: 1fr;
+            }
+            .grid,
+            .members {
+                grid-template-columns: repeat(2, 1fr)
+            }
+            nav ul {
+                display: none
+            }
+        }
+        
+        @media (max-width:600px) {
+            .members {
+                grid-template-columns: 1fr
+            }
+            .contact-grid {
+                grid-template-columns: 1fr
+            }
+            .brand h1 {
+                font-size: 16px
+            }
+        }
+    </style>
 </head>
+
 <body>
-  <header>
-    <div class="container nav">
-      <div class="brand">
-        <!-- Replace src with your logo path -->
-        <img src="assets/logo.jpg" alt="Wafula Muthoni & Co. logo">
-        <div>
-          <h1>Wafula Muthoni &amp; Co.</h1>
-          <p style="font-size:12px;color:var(--muted)">Advocates — Justice. Integrity. Excellence.</p>
-        </div>
-      </div>
+    <header>
+        <div class="container nav">
+            <div class="brand">
+                <!-- Replace src with your logo path -->
+                <img src="assets/logo.jpg" alt="Jemimah Muthoni Wafula logo">
+                <div>
+                    <h1>Jemimah Wafula Muthoni</h1>
+                    <p style="font-size:12px;color:var(--muted)">Advocates — Justice. Integrity. Excellence.</p>
+                </div>
+            </div>
 
-      <nav aria-label="Main Navigation">
-        <ul>
-          <li><a href="#about">About</a></li>
-          <li><a href="#services">Services</a></li>
-          <li><a href="#members">Members</a></li>
-          <li><a href="#location">Location</a></li>
-          <li><a class="cta" href="#contact">Contact Us</a></li>
-        </ul>
-      </nav>
-    </div>
-  </header>
-
-  <main class="container">
-    <section class="hero">
-      <div class="intro">
-        <div class="kicker">WAFFERA MUTHONI &amp; CO. ADVOCATES</div>
-        <h2>Trusted legal counsel for corporations, individuals and communities</h2>
-        <p>We combine litigation experience, corporate advisory and public interest advocacy to deliver precise legal strategies that protect rights, resolve disputes, and promote sustainable development.</p>
-        <div class="buttons">
-          <a class="cta" href="#contact">Book a Consultation</a>
-          <a href="#members" style="color:var(--accent);padding:8px 12px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);">Meet Our Team</a>
+            <nav aria-label="Main Navigation">
+                <ul>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#location">Location</a></li>
+                    <li><a class="cta" href="#contact">Contact Us</a></li>
+                </ul>
+            </nav>
         </div>
-      </div>
+    </header>
 
-      <aside class="contact-card">
-        <h3>Contact Office</h3>
-        <p class="muted">AB Distilaris Building, 12 Harbour Road, Accra</p>
-        <div class="meta">
-          <div>
-            <strong>Tel:</strong> (+233) 20 275 1305<br>
-            <strong>Email:</strong> info@wafulamuthoni.co
-          </div>
-        </div>
-        <hr style="border:none;border-top:1px solid rgba(255,255,255,0.03);margin:12px 0">
-        <p class="muted">Opening Hours: Mon - Fri, 8:00 AM - 5:00 PM</p>
-      </aside>
-    </section>
+    <main class="container">
+        <section class="hero">
+            <div class="intro">
+                <div class="kicker">JEMIMAH MUTHONI WAFULA</div>
+                <h2>Trusted legal counsel for corporations, individuals and communities</h2>
+                <p>We combine litigation experience, corporate advisory and public interest advocacy to deliver precise legal strategies that protect rights, resolve disputes, and promote sustainable development.</p>
+                <div class="buttons">
+                    <a class="cta" href="#contact">Book a Consultation</a>
+                    <a href="#members" style="color:var(--accent);padding:8px 12px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);">Meet Our Team</a>
+                </div>
+            </div>
 
-    <section id="about">
-      <div class="card">
-        <h4>About Us</h4>
-        <p class="muted">Wafula Muthoni &amp; Co. is a full-service law firm delivering legal excellence across corporate law, litigation, arbitration, environmental law and public interest matters. Our multidisciplinary team combines practical industry knowledge with academic rigor.</p>
-      </div>
-    </section>
+            <aside class="contact-card">
+                <h3>Contact Office</h3>
+                <p class="muted">Newton House,2nd Floor, Room 205 C, Kitengela,Kenya</p>
+                <div class="meta">
+                    <div>
+                        <strong>Tel:</strong> (+254) 703842783<br>
+                        <strong>Email:</strong> wafulamuthoniadvocates@gmail.com
+                    </div>
+                </div>
+                <hr style="border:none;border-top:1px solid rgba(255,255,255,0.03);margin:12px 0">
+                <p class="muted">Opening Hours: Mon - Fri, 8:00 AM - 5:00 PM</p>
+            </aside>
+        </section>
 
-    <section id="services">
-      <h3 style="margin-top:0">Our Services</h3>
-      <div class="grid">
-        <div class="card">
-          <h4>Corporate & Commercial</h4>
-          <p class="muted">Contracts, M&amp;A, compliance and corporate governance advice tailored to business needs.</p>
-        </div>
-        <div class="card">
-          <h4>Litigation & Dispute Resolution</h4>
-          <p class="muted">Robust representation in courts and alternative dispute resolution forums.</p>
-        </div>
-        <div class="card">
-          <h4>Environmental & Regulatory Law</h4>
-          <p class="muted">Guidance and advocacy on environmental compliance, EIA, and sustainability policy.</p>
-        </div>
-      </div>
-    </section>
+        <section id="about">
+            <div class="card">
+                <h4>About Us</h4>
+                <p class="muted">Jemimah Wafula Muthoni; Jemimah Muthoni Wafula is a distinguished Kenyan Advocate committed to justice, integrity, and professional excellence. With a profound understanding of Kenyan law, Jemimah has dedicated her career to serving clients
+                    with integrity and ensuring the protection of their legal rights. Her expertise spans various legal fields, including conveyance law, succession and family division, tax law, commercial law, corporate law, civil litigation, and dispute
+                    resolution. Jemimah's unwavering commitment to upholding the rule of law and her passion for justice make her a leading figure in the Kenyan legal community. She continues to advocate for positive change and the advancement of legal
+                    practice in Kenya.law firm delivering legal excellence across corporate law, litigation, arbitration, environmental law and public interest matters. Our multidisciplinary team combines practical industry knowledge with academic rigor.</p>
+            </div>
+        </section>
 
-    <section id="members">
-      <h3>Our Team</h3>
-      <div class="members">
-        <div class="member">
-          <img src="assets/member1.jpg" alt="Member photo">
-          <div>
-            <strong>Mr. Wafula Muthoni</strong>
-            <div class="muted">Senior Partner — Litigation &amp; ADR</div>
-          </div>
-        </div>
-        <div class="member">
-          <img src="assets/member2.jpg" alt="Member photo">
-          <div>
-            <strong>Ms. A. Njeri</strong>
-            <div class="muted">Environmental Law Specialist</div>
-          </div>
-        </div>
-        <div class="member">
-          <img src="assets/member3.jpg" alt="Member photo">
-          <div>
-            <strong>Mr. Jamal Rudin</strong>
-            <div class="muted">Corporate Counsel</div>
-          </div>
-        </div>
-      </div>
-    </section>
+        <section id="services">
+            <h3 style="margin-top:0">Our Services</h3>
+            <div class="grid">
+                <div class="card">
+                    <h4>Corporate & Commercial</h4>
+                    <p class="muted">Contracts, A, compliance and corporate governance advice tailored to business needs.</p>
+                </div>
+                <div class="card">
+                    <h4>Litigation & Dispute Resolution</h4>
+                    <p class="muted">Robust representation in courts and alternative dispute resolution forums.</p>
+                </div>
+                <div class="card">
+                    <h4>Environmental & Regulatory Law</h4>
+                    <p class="muted">Guidance and advocacy on environmental compliance, EIA, and sustainability policy.</p>
+                </div>
+            </div>
+            <section id="location">
+                <h3>Location</h3>
+                <div class="card">
+                    <p class="muted">Newton House (Kingdom Bank Building) 2nd Floor, Room 205 C, Kitengela, Kenya. We are conveniently located at Room 205 C,Newton House, 2nd Floor,Kitengela. For directions, use your preferred mapping app and search for "Jemimah Muthoni
+                        Wafula".
+                    </p>
+                </div>
+            </section>
+            <section id="contact">
+                <h3>Contact Us</h3>
+                <div class="card">
+                    <form class="contact-grid" action="#" method="POST">
+                        <div>
+                            <label for="name">Full name</label>
+                            <input id="name" name="name" placeholder="Your name">
+                        </div>
+                        <div>
+                            <label for="email">Email</label>
+                            <input id="email" name="email" placeholder="you@example.com">
+                        </div>
+                        <div style="grid-column:1 / -1">
+                            <label for="message">Message</label>
+                            <textarea id="message" name="message" rows="5" placeholder="How can we help?"></textarea>
+                        </div>
+                        <div style="grid-column:1 / -1;text-align:right">
+                            <button class="btn-primary" type="submit">Send Message</button>
+                        </div>
+                    </form>
+                </div>
+            </section>
 
-    <section id="location">
-      <h3>Location</h3>
-      <div class="card">
-        <p class="muted">AB Distilaris Building, 12 Harbour Road, Accra. We are conveniently located near the harbor and accessible by public transport. For directions, use your preferred mapping app and search for "Wafula Muthoni &amp; Co. Advocates".</p>
-      </div>
-    </section>
+            <footer>
+                <div class="container footer-grid">
+                    <div>
+                        <strong>Jemimah Muthoni Wafula Advocate</strong><br>
+                        <span class="muted">Justice. Integrity. Excellence.</span>
+                    </div>
+                    <div class="muted">&copy; <span id="year"></span>Jemimah Wafula Muthoni. All rights reserved.</div>
+                </div>
+            </footer>
+    </main>
 
-    <section id="contact">
-      <h3>Contact Us</h3>
-      <div class="card">
-        <form class="contact-grid" action="#" method="POST">
-          <div>
-            <label for="name">Full name</label>
-            <input id="name" name="name" placeholder="Your name">
-          </div>
-          <div>
-            <label for="email">Email</label>
-            <input id="email" name="email" placeholder="you@example.com">
-          </div>
-          <div style="grid-column:1 / -1">
-            <label for="message">Message</label>
-            <textarea id="message" name="message" rows="5" placeholder="How can we help?"></textarea>
-          </div>
-          <div style="grid-column:1 / -1;text-align:right">
-            <button class="btn-primary" type="submit">Send Message</button>
-          </div>
-        </form>
-      </div>
-    </section>
-
-    <footer>
-      <div class="container footer-grid">
-        <div>
-          <strong>Wafula Muthoni &amp; Co. Advocates</strong><br>
-          <span class="muted">Justice. Integrity. Excellence.</span>
-        </div>
-        <div class="muted">&copy; <span id="year"></span> Wafula Muthoni &amp; Co. All rights reserved.</div>
-      </div>
-    </footer>
-  </main>
-
-  <script>
-    // small script: set year
-    document.getElementById('year').textContent = new Date().getFullYear();
-  </script>
+    <script>
+        // small script: set year
+        document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
 </body>
+
 </html>
